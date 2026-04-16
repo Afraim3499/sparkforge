@@ -1,26 +1,247 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary: #120804;
+  --primary-light: #1A0C06;
+  --background: #0A0402;
+  --background-white: #241108;
+  --accent: #FF5A00;
+  --accent-light: #FF8A4C;
+  --accent-dark: #CC4800;
+  --secondary: #E60000;
+  --secondary-light: #FF3333;
+  --secondary-dark: #B30000;
+  --text: #FFF3E5;
+  --text-light: #D6BBAA;
+  --text-lighter: #946045;
+  --highlight: #FFB800;
+  --highlight-light: #FFD14C;
+  --foreground: #FFFFFF;
 }
 
 @theme inline {
-  --color-background: var(--background);
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-bg: var(--background);
+  --color-bg-white: var(--background-white);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-accent-dark: var(--accent-dark);
+  --color-secondary: var(--secondary);
+  --color-secondary-light: var(--secondary-light);
+  --color-secondary-dark: var(--secondary-dark);
+  --color-txt: var(--text);
+  --color-txt-light: var(--text-light);
+  --color-txt-lighter: var(--text-lighter);
+  --color-highlight: var(--highlight);
+  --color-highlight-light: var(--highlight-light);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  /* Override cool grays with warm, orangish-dark grays */
+  --color-gray-50: #faf7f5;
+  --color-gray-100: #f5ece6;
+  --color-gray-200: #e6d4c8;
+  --color-gray-300: #d6bbaa;
+  --color-gray-400: #c29d88;
+  --color-gray-500: #ab7f66;
+  --color-gray-600: #946045;
+  --color-gray-700: #7a462a;
+  --color-gray-800: #5c3520;
+  --color-gray-900: #422617;
+  --color-gray-950: #21130b;
+
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'Space Mono', monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ========== Base Styles ========== */
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+/* ========== Scrollbar ========== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-light);
+}
+
+/* ========== Ticker Animation ========== */
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker-scroll 30s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* ========== Glow Effects ========== */
+
+.glow-accent {
+  box-shadow: 0 0 20px rgba(255, 90, 0, 0.15),
+              0 0 40px rgba(255, 90, 0, 0.05);
+}
+
+.glow-accent-hover:hover {
+  box-shadow: 0 0 30px rgba(255, 90, 0, 0.25),
+              0 0 60px rgba(255, 90, 0, 0.1);
+}
+
+/* ========== Gradient Text ========== */
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, var(--highlight) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ========== Glass Effect ========== */
+
+.glass {
+  background: rgba(18, 8, 4, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 90, 0, 0.1);
+}
+
+.glass-light {
+  background: rgba(36, 17, 8, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ========== Card Styles ========== */
+
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15),
+              0 0 0 1px rgba(255, 90, 0, 0.1);
+}
+
+/* ========== Gradient Border ========== */
+
+.gradient-border {
+  position: relative;
+  background: white;
+  border-radius: 16px;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, transparent 0%, transparent 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: background 0.3s ease;
+  pointer-events: none;
+}
+
+.gradient-border:hover::before {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+}
+
+/* ========== Pulse Animation ========== */
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 90, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 90, 0, 0.5);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* ========== Floating Animation ========== */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* ========== Reduced Motion ========== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  
+  .animate-ticker,
+  .pulse-glow,
+  .animate-float {
+    animation: none !important;
+  }
+  
+  .card-hover:hover {
+    transform: none;
+  }
+  
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
